@@ -1,17 +1,12 @@
-# Utgard Geometry: Universal Metric Constant
+# Утгардова геометрия
 
-Research materials for "Utgard Geometry: Discovery of Universal Metric Constant" 
-containing mathematical proofs, numerical experiments, and Python implementations.
+Исследование универсального метрического показателя p ≈ 0.564476.
 
-## 📁 Project Structure
-- `paper/` - LaTeX manuscript source and PDF
-- `src/` - Python code for calculations and visualizations  
-- `data/` - Numerical results and experimental data
+## Репозиторий
+https://github.com/Utgard967/utgard-geometry.git
 
-## 🚀 Quick Start
-```bash
-# Install dependencies (if any)
-pip install numpy matplotlib
-
-# Run calculations
-python src/utgard_calculations.py
+## Компиляция
+pdflatex document  # Первая компиляция
+biber document     # Обработка библиографии  
+pdflatex document  # Обновление ссылок
+pdflatex document  # Финальная сборка
