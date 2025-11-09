@@ -1,12 +1,17 @@
-# Утгардова геометрия
+# Утгардова геометрия: открытие универсального метрического показателя
 
-Исследование универсального метрического показателя p ≈ 0.564476.
+Исследование фундаментальной геометрической константы p ≈ 0.564476, определяющей обобщённую метрику L^p в дискретных системах.
 
-## Репозиторий
-https://github.com/Utgard967/utgard-geometry.git
+## 📁 Структура проекта
+- `paper/utgard_geometry.tex` - исходник статьи LaTeX
+- `paper/utgard_geometry.pdf` - готовая статья PDF
+- `paper/references.bib` - библиография
+- `src/` - код Python для вычислений
+- `data/` - численные результаты
 
-## Компиляция
-pdflatex document  # Первая компиляция
-biber document     # Обработка библиографии  
-pdflatex document  # Обновление ссылок
-pdflatex document  # Финальная сборка
+## 🚀 Компиляция
+```bash
+pdflatex paper/utgard_geometry
+biber paper/utgard_geometry  
+pdflatex paper/utgard_geometry
+pdflatex paper/utgard_geometry
