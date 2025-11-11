@@ -15,3 +15,5 @@ pdflatex paper/utgard_geometry
 biber paper/utgard_geometry  
 pdflatex paper/utgard_geometry
 pdflatex paper/utgard_geometry
+
+**Part 2:** [utgard_geometry_part2](https://github.com/Utgard967/utgard_part2)
