@@ -1,33 +1,32 @@
 \documentclass[a4paper,12pt]{article}
 \usepackage[left=2cm, right=2cm, top=2cm, bottom=2cm]{geometry}
-\usepackage[utf8]{inputenc}
-\usepackage[russian]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
-\usepackage[style=numeric, sorting=none]{biblatex}
-\addbibresource{bib/references.bib}
-\usepackage{titlesec}
-\usepackage{enumitem}
-\usepackage{graphicx}
-\graphicspath{{img/}} 
+\usepackage{natbib}
 \usepackage{float}
 \usepackage{amsthm}
-\newtheorem{theorem}{Теорема}
+\usepackage[english]{babel}
+\usepackage[hidelinks]{hyperref}
 
 % Настройки форматирования
 \frenchspacing
-\titlelabel{\thetitle.\hspace{0.5em}}
-\setlist[enumerate]{wide=0pt, leftmargin=*, itemsep=0pt, parsep=0pt}
-\setlist[itemize]{wide=0pt, leftmargin=*, itemsep=0pt, parsep=0pt}
-\usepackage{tocloft}
-\renewcommand{\cftsecaftersnum}{.}    % Точка после номера section
-\renewcommand{\cftsubsecaftersnum}{.} % Точка после номера subsection
-\setcounter{tocdepth}{1}     % оглавление до subsubsection
-\setcounter{secnumdepth}{2}  % нумерация до subsubsection
 
-% Титульная страница
-\title{Утгардова геометрия: открытие универсального метрического показателя}
-\author{Плещев А. М.}
+% Точки после номеров разделов
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\thesection\arabic{subsection}.}
+\renewcommand{\thesubsubsection}{\thesubsection\arabic{subsubsection}.}
+
+% Теоремы на английском
+\newtheorem{theorem}{Theorem}
+
+% Глубина нумерации и оглавления
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+
+% Title page
+\title{Utgard Geometry: Discovery of Universal Metric Constant}
+\author{Pleschev A. M.}
 \date{}
 
 \begin{document}
@@ -36,278 +35,284 @@
 	
 	\vspace{-2cm}
 	
-	\section*{Аннотация}
+	\section*{Abstract}
 	
-	Мы представляем открытие фундаментальной геометрической константы $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$, определяющей обобщённую метрику $L^p$ в дискретных системах. Показано, что для окружностей радиуса $R$, содержащих $N = \lfloor \pi R/2 \rfloor + 1$ единичных шариков, координаты центров оптимально описываются в метрике Утгарда. Теория подтверждена аналитическим выводом из условия ортогональности обобщённых тригонометрических функций и численно для радиусов $R = 7, 11, 13, 17, 19$ с точностью до $10^{-6}$. Введено тождество гиперлинейности $\frac{1}{C_h}R^2 = R^p$, связывающее целочисленную и дробную размерности. Открытие предлагает новый подход к проблеме несоизмеримости и создаёт основу для нового раздела геометрии.
+	We present the discovery of a fundamental geometric constant $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$, which defines a generalized $L^p$ metric in discrete systems. It is shown that for circles of radius $R$ containing $N = \lfloor \pi R/2 \rfloor + 1$ unit balls, the coordinates of the centers are optimally described in the Utgard metric. The theory is confirmed by analytical derivation from the orthogonality condition of generalized trigonometric functions and numerically for radii $R = 7, 11, 13, 17, 19$ with accuracy up to $10^{-6}$. A hyperlinearity identity $\frac{1}{C_h}R^2 = R^p$ is introduced, connecting integer and fractional dimensions. The discovery offers a new approach to the problem of incommensurability and establishes the foundation for a new branch of geometry.
 	
-	\textbf{Ключевые слова:} геометрия Утгарда, метрика $L^p$, константы Утгарда, дискретные орбитали, гиперлинейность, теорема Пифагора, несоизмеримость.
+	\textbf{Keywords:} Utgard geometry, $L^p$ metric, Utgard constants, discrete orbitals, hyperlinearity, Pythagorean theorem, incommensurability.
 	
 	\tableofcontents
 	
-	\section{Введение}
+	\section{Introduction}
 	
-	Проблема несоизмеримости, известная со времён открытия иррациональности $\sqrt{2}$ пифагорейцами, остаётся одним из фундаментальных вызовов для математики и теоретической физики. На протяжении 2500 лет классический подход, основанный на теореме Пифагора $a^2 + b^2 = c^2$, демонстрировал принципиальную ограниченность при описании дискретных физических систем — от атомных орбиталей до упаковок сфер в кристаллографии.
+	The problem of incommensurability, known since the discovery of the irrationality of $\sqrt{2}$ by the Pythagoreans, remains one of the fundamental challenges for mathematics and theoretical physics. For 2500 years, the classical approach based on the Pythagorean theorem $a^2 + b^2 = c^2$ has demonstrated a fundamental limitation in describing discrete physical systems—from atomic orbitals to sphere packings in crystallography.
 	
-	Основное противоречие заключается в несоответствии между дискретно-рациональной природой реальных физических систем и непрерывно-трансцендентным характером классических геометрических моделей. Традиционные попытки аппроксимировать дискретное непрерывным оказываются неадекватными, что проявляется в существовании "пустых орбиталей" — конфигураций, где координаты центров масс не могут быть рационально выражены в евклидовой метрике.
+	The main contradiction lies in the mismatch between the discrete-rational nature of real physical systems and the continuous-transcendental character of classical geometric models. Traditional attempts to approximate the discrete by the continuous prove inadequate, as manifested in the existence of "empty orbitals"—configurations where the coordinates of the centers of mass cannot be rationally expressed in the Euclidean metric.
 	
-	В настоящей работе мы предлагаем принципиально новый подход — геометрию Утгарда, основанную на обобщённой метрике $L^p$. Название «Утгард» используется потому, что это трансцендентный мир, «внешний» по отношению к земному, материальному, «срединное отгороженное пространство». Мы показываем, что существует универсальный метрический показатель $p \approx 0.564476$, при переходе к которому исчезает проблема несоизмеримости: координаты центров масс дискретных систем становятся рациональными, а "пустые орбитали" заполняются естественным образом.
+	In this work, we propose a fundamentally new approach—Utgard geometry, based on a generalized $L^p$ metric. The name "Utgard" is used because it represents a transcendental world, "external" relative to the earthly, material, a "middle enclosed space." We show that there exists a universal metric constant $p \approx 0.564476$, upon transition to which the problem of incommensurability disappears: the coordinates of the centers of mass of discrete systems become rational, and "empty orbitals" are filled naturally.
 	
-	Основные результаты работы включают:
+	The main results of the work include:
 	
 	\begin{itemize}
-		\item Аналитический вывод константы Утгарда из условия ортогональности обобщённых тригонометрических функций
-		\item Экспериментальное подтверждение инвариантности $p$ для различных масштабов систем
-		\item Установление тождества гиперлинейности, связывающего целочисленную и дробную размерности
-		\item Разработку математического аппарата для практических приложений в квантовой физике, теории информации и криптографии
+		\item Analytical derivation of the Utgard constant from the orthogonality condition of generalized trigonometric functions
+		\item Experimental confirmation of the invariance of $p$ for systems of different scales
+		\item Establishment of the hyperlinearity identity connecting integer and fractional dimensions
+		\item Development of mathematical apparatus for practical applications in quantum physics, information theory, and cryptography
 	\end{itemize}
 	
-	\subsection{Связь с предыдущими работами}
+	\subsection{Relation to Previous Work}
 	
-	Настоящее исследование продолжает традицию изучения непифагоровых метрик, начатую в работах по $L^p$-геометрии \cite{falconer2003}, $p$-адическому анализу \cite{vladimirov1994} и обобщённым тригонометрическим функциям \cite{brown1965}. В отличие от существующих подходов, мы фокусируемся на дискретных системах и проблеме несоизмеримости.
+	This research continues the tradition of studying non-Pythagorean metrics initiated in works on $L^p$-geometry \cite{falconer2003}, $p$-adic analysis \cite{vladimirov1994}, and generalized trigonometric functions \cite{brown1965}. Unlike existing approaches, we focus on discrete systems and the problem of incommensurability.
 	
-	\section{Основные результаты}
 	
-	\begin{theorem}[О метрическом показателе Утгарда]
-		Показатель $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$ является единственным решением уравнения ортогональности обобщённых тригонометрических функций:
+	
+	
+	\section{Main Results}
+	
+	\begin{theorem}[On the Utgard Metric Constant]
+		The constant $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$ is the unique solution to the orthogonality equation of generalized trigonometric functions:
 		\[
 		2(1 - 2^{-1/p})^2 = 1
 		\]
 	\end{theorem}
 	
-	\begin{theorem}[О дискретных орбиталях]
-		Для окружности радиуса $R$ в метрике Утгарда оптимальное количество 
-		единичных шариков равно $N = \lfloor \pi R/2 \rfloor + 1$, 
-		а их координаты определяются параметризацией:
+	\begin{theorem}[On Discrete Orbitals]
+		For a circle of radius $R$ in the Utgard metric, the optimal number of unit spheres equals $N = \lfloor \pi R/2 \rfloor + 1$, and their coordinates are determined by the parametrization:
 		\[
 		x_n = R(1 - t_n^{1/p}), \quad y_n = R(1 - (1-t_n)^{1/p}), \quad t_n = \frac{n}{N}
 		\]
-		где $p \approx 0.564476$.
+		where $p \approx 0.564476$.
 	\end{theorem}
 	
-	\begin{theorem}[О тождестве гиперлинейности]
-		Для любой пифагоровой тройки $(a,b,c)$ выполняется тождество:
+	\begin{theorem}[On the Hyperlinearity Identity]
+		For any Pythagorean triple $(a,b,c)$, the following identity holds:
 		\[
-		\frac{1}{C_h} \cdot c^2 = c^p, \quad \text{где } C_h = c^{2-p}
+		\frac{1}{C_h} \cdot c^2 = c^p, \quad \text{where } C_h = c^{2-p}
 		\]
 	\end{theorem}
 	
-	\section{Математические основы Утгардовой геометрии}
+	\section{Mathematical Foundations of Utgard Geometry}
 	
-	\subsection{Обобщённая метрика и переход от евклидовой парадигмы}
 	
-	Классическая евклидова метрика $ds^2 = dx^2 + dy^2 + dz^2$ заменяется 
-	обобщённой метрикой Утгарда:
+	
+	
+	\subsection{Generalized Metric and Transition from the Euclidean Paradigm}
+	
+	The classical Euclidean metric $ds^2 = dx^2 + dy^2 + dz^2$ is replaced by the generalized Utgard metric:
 	%
 	\begin{equation}
 		ds^p = [R^p - (R-dx)^p] + [R^p - (R-dy)^p] + [R^p - (R-dz)^p]
 	\end{equation}
 	%
-	где $R$ — характерный масштаб системы, $p$ — универсальный метрический 
-	показатель ($p_1 \approx 0.564476$ для 1D, $u \approx 0.535726$ для 3D).
+	where $R$ is the characteristic scale of the system, $p$ is the universal metric constant ($p_1 \approx 0.564476$ for 1D, $u \approx 0.535726$ for 3D).
 	
-	\textbf{Физическая интерпретация:} Данная метрика описывает пространство не «из центра» (антропоцентризм Пифагора), а «из бесконечности» — через граничные условия, что соответствует природным процессам формообразования.
+	\textbf{Physical interpretation:} This metric describes space not "from the center" (Pythagorean anthropocentrism), but "from infinity" — through boundary conditions, which corresponds to natural processes of morphogenesis.
 	
-	\subsection{Точки Утгарда и их связь с пифагоровыми тройками}
+	\subsection{Utgard Points and Their Relation to Pythagorean Triples}
 	
-	Для любой пифагоровой тройки $(a, b, c)$ существуют точки Утгарда $d = c-a$, $e = c-b$, удовлетворяющие уравнению:
+	For any Pythagorean triple $(a, b, c)$, there exist Utgard points $d = c-a$, $e = c-b$, satisfying the equation:
 	%
 	\begin{equation}
 		d^p + e^p = c^p
 	\end{equation}
 	
-	Эквивалентные формулировки:
+	Equivalent formulations:
 	
-	Прямая аппроксимация: $(1-t^{1/p})^2 + (1-(1-t)^{1/p})^2 = 1$
+	Direct approximation: $(1-t^{1/p})^2 + (1-(1-t)^{1/p})^2 = 1$
 	
-	Инверсная аппроксимация: $(1-\cos\theta)^p + (1-\sin\theta)^p = 1$
+	Inverse approximation: $(1-\cos\theta)^p + (1-\sin\theta)^p = 1$
 	
-	где $\theta = t\cdot\pi/2$, $p \approx 0.564476$.
-		
-	Точка Пифагора и точка Утгарда центрально симметричны относительно фокуса, расположенного между $1/4$ выпуклой и вогнутой окружностями, на которых они находятся. Это же касается и близнецовой точки.
+	where $\theta = t\cdot\pi/2$, $p \approx 0.564476$.
 	
-	Связь с классической тригонометрией:
+	The Pythagorean point and the Utgard point are centrally symmetric relative to a focus located between the $1/4$ convex and concave circles on which they lie. The same applies to the twin point.
+	
+	Relation to classical trigonometry:
 	%
 	\begin{align}
 		\cos_p\theta &= 1 - t^{1/p}, \quad \sin_p\theta = 1 - (1-t)^{1/p} \\
 		(1-\cos_p\theta)^p &+ (1-\sin_p\theta)^p = 1
 	\end{align}
 	
-	\subsection{Дискретные орбитали и принцип квантования}
+	\subsection{Discrete Orbitals and Quantization Principle}
 	
-	Количество единичных шариков, оптимально заполняющих квадрант окружности радиуса $R$:
+	The number of unit spheres optimally filling a quadrant of a circle of radius $R$:
 	%
 	\begin{equation}
 		N = \left\lfloor \frac{\pi}{2}R \right\rfloor + 1
 	\end{equation}
 	
-	Параметризация дискретных углов:
+	Parametrization of discrete angles:
 	%
 	\begin{align}
 		t_n &= \frac{n}{N}, \quad n = 1, 2, \ldots, N-1 \\
 		x_n &= R(1 - t_n^{1/p}), \quad y_n = R(1 - (1-t_n)^{1/p})
 	\end{align}
 	
-	\subsection{Сравнение с классической параметризацией}
+	\subsection{Comparison with Classical Parametrization}
 	
-	Параметризация Утгарда:
+	Utgard parametrization:
 	\begin{equation}
 		x_k = 1 - t_k^{1/p}, \quad y_k = 1 - (1-t_k)^{1/p}, \quad t_k = \frac{k}{n}
 	\end{equation}
 	\begin{equation}
-		\Delta s_k \approx \frac{\pi}{2n} \quad \text{(равномерность сохраняется при $p \approx 0.564476$)}
+		\Delta s_k \approx \frac{\pi}{2n} \quad \text{(uniformity is preserved for } p \approx 0.564476\text{)}
 	\end{equation}
 	
-	\textbf{Ключевое отличие:} При $p \approx 0.564476$ параметризация Утгарда обеспечивает 
-	равномерное распределение точек на окружности при дискретизации по равномерной сетке $t_k$,
-	тогда как классическая параметризация $\{t^{1/2}, (1-t)^{1/2}\}$ даёт разрежение вблизи осей.
+	\textbf{Key difference:} For $p \approx 0.564476$, the Utgard parametrization ensures uniform distribution of points on the circle when discretized over a uniform grid $t_k$, whereas the classical parametrization $\{t^{1/2}, (1-t)^{1/2}\}$ produces rarefaction near the axes.
 	
-	\section{Аналитический вывод констант Утгарда}
 	
-	\subsection{Первая константа Утгарда: $p \approx 0.564476$}
 	
-	Из условия ортогональности обобщённых тригонометрических функций:
+	
+	\section{Analytical Derivation of Utgard Constants}
+	
+	\subsection{First Utgard Constant: $p \approx 0.564476$}
+	
+	From the orthogonality condition of generalized trigonometric functions:
 	%
 	\begin{equation}
 		(1 - 2^{-1/p})^2 + (1 - 2^{-1/p})^2 = 1
 	\end{equation}
 	
-	после преобразований получаем:
+	after transformations we obtain:
 	%
 	\begin{equation}
 		p = \frac{\ln 2}{\ln(2 + \sqrt{2})} \approx 0.5644763946
 	\end{equation}
 	
-	Эта константа характеризует метрический показатель для точечных соотношений в геометрии Утгарда.
-	 
-	\subsection{Вторая константа Утгарда: $K \approx 0.2509488224$}
+	This constant characterizes the metric constant for point relations in Utgard geometry.
 	
-	\subsubsection{Происхождение и определение}
+	\subsection{Second Utgard Constant: $K \approx 0.2509488224$}
 	
-	Рассмотрим степенную аппроксимацию тригонометрической функции:
+	\subsubsection{Origin and Definition}
+	
+	Consider the power approximation of the trigonometric function:
 	%
 	\begin{equation}
 		t^w \approx 1 - \cos\left(\frac{\pi t}{2}\right)
 	\end{equation}
 	
-	где $w(t) = \frac{\ln(1 - \cos(\pi t/2))}{\ln t}$ — динамический показатель аппроксимации.
+	where $w(t) = \frac{\ln(1 - \cos(\pi t/2))}{\ln t}$ is the dynamic approximation constant.
 	
-	Вторая константа Утгарда $K$ возникает как точка перегиба функции $w(t)$, определяемая из условия баланса:
+	The second Utgard constant $K$ arises as the inflection point of the function $w(t)$, determined from the balance condition:
 	%
 	\begin{equation}
 		\frac{H_1}{H_2} = -\frac{\ln t}{2}
 	\end{equation}
 	
-	где:
+	where:
 	
-	$H_1 = \frac{\pi}{2}\sin\left(\frac{\pi t}{2}\right) - w t^{w-1}$ — точная разность производных
+	$H_1 = \frac{\pi}{2}\sin\left(\frac{\pi t}{2}\right) - w t^{w-1}$ — exact difference of derivatives
 	
-	$H_2 = t\left(\frac{\pi}{2}\right)^2 - w t^{w-1}$ — линеаризованная разность
+	$H_2 = t\left(\frac{\pi}{2}\right)^2 - w t^{w-1}$ — linearized difference
 	
-	Численное решение даёт значение: $K \approx 0.2509488224$
-  
-	\subsubsection{Фундаментальные связи}
+	Numerical solution gives the value: $K \approx 0.2509488224$
 	
-	Связь с гамма-функцией:
+	\subsubsection{Fundamental Connections}
+	
+	Connection with the gamma function:
 	%
 	\begin{equation}
 		2 - \frac{\ln K}{\ln(1 - \cos(\pi K/2))} \approx x_{\min} \approx 1.461632144
 	\end{equation}
-	где $x_{\min}$ — точка минимума гамма-функции (совпадение до $10^{-7}$).
+	where $x_{\min}$ is the minimum point of the gamma function (coincidence up to $10^{-7}$).
 	
-	Связь с константой Каталана:
+	Connection with Catalan's constant:
 	%
 	\begin{equation}
 		K = \exp\left(\frac{29G - 11 - \pi - \pi\ln 6}{11} - 2\right)
 	\end{equation}
 	
-	Геофизическая проекция:
+	Geophysical projection:
 	%
 	\begin{equation}
-		K \cdot 90^\circ \approx 22.585^\circ \quad \text{(близко к углу наклона земной оси } 23.44^\circ)
+		K \cdot 90^\circ \approx 22.585^\circ \quad \text{(close to the Earth's axial tilt } 23.44^\circ)
 	\end{equation}
 	
-	\subsubsection{Структурные константы A и B}
+	\subsubsection{Structural Constants A and B}
 	
-	В определении $K$ участвуют вспомогательные константы:
+	The definition of $K$ involves auxiliary constants:
 	
-	$A \approx 3.060862$ — нормированная "средняя крутизна" синуса
+	$A \approx 3.060862$ — normalized "mean steepness" of sine
 	
-	$B \approx 2.880116$ — нормированная производная степенной аппроксимации
+	$B \approx 2.880116$ — normalized derivative of the power approximation
 	
-	Формула для $K$ раскрывает иерархию балансов:
+	The formula for $K$ reveals a hierarchy of balances:
 	%
 	\begin{equation}
 		K = \exp\left[-2\cdot\frac{A - B}{\pi - B}\right]
 	\end{equation}
 	
-	где: числитель $(A - B)$ — дисбаланс между реальным тригонометрическим поведением и его степенной аппроксимацией. Знаменатель $(\pi - B)$ — дисбаланс между фундаментальным пределом и локальной аппроксимацией.
+	where: numerator $(A - B)$ — imbalance between real trigonometric behavior and its power approximation. Denominator $(\pi - B)$ — imbalance between the fundamental limit and local approximation.
 	
-	Связь с тождеством Эйлера и мнимой единицей:
+	Connection with Euler's identity and the imaginary unit:
 	
-	Формула $K = e^{-2\cdot\frac{A-B}{\pi-B}}$ демонстрирует структурное сходство с преобразованием Эйлера $e^{i\theta} = \cos\theta + i\sin\theta$. Можно интерпретировать:
+	The formula $K = e^{-2\cdot\frac{A-B}{\pi-B}}$ demonstrates structural similarity to Euler's transformation $e^{i\theta} = \cos\theta + i\sin\theta$. One can interpret:
 	
-	Отношение $\frac{A-B}{\pi-B}$ как вещественную проекцию комплексного фазового угла
+	The ratio $\frac{A-B}{\pi-B}$ as the real projection of a complex phase angle
 	
-	Экспоненциальная форма $e^{-2\cdot[\cdots]}$ как аналог вращения в вещественной области
+	The exponential form $e^{-2\cdot[\cdots]}$ as an analog of rotation in the real domain
 	
-	Константу K как критическую точку вещественного "поворота" между тригонометрическим и степенным режимами
+	The constant K as the critical point of real "rotation" between trigonometric and power regimes
 	
-	Это позволяет рассматривать K как вещественный аналог мнимой единицы $i$, определяющий масштаб перехода между принципиально различными математическими режимами в вещественном анализе.
+	This allows us to consider K as a real analog of the imaginary unit $i$, defining the scale of transition between fundamentally different mathematical regimes in real analysis.
 	
-	\subsection{Философская интерпретация и связь с квантовой механикой}
 	
-	Константы Утгарда образуют иерархию трансцендентных инвариантов:
 	
-	$p \approx 0.564476$ — управляет метрикой на уровне точечных соотношений
 	
-	$K \approx 0.250949$ — определяет критические точки перехода между различными математическими режимами
 	
-	Их совместное существование свидетельствует о глубокой структурной связи между геометрией, теорией чисел и математическим анализом, аналогичной по значимости тождеству Эйлера $e^{i\pi} + 1 = 0$.
+	\subsection{Philosophical Interpretation and Connection with Quantum Mechanics}
 	
-	Константы Утгарда образуют иерархию трансцендентных инвариантов, раскрывающих дуальную природу физической реальности:
+	The Utgard constants form a hierarchy of transcendental invariants:
 	
-	\textbf{Две симметричные геометрии:}
+	$p \approx 0.564476$ — governs the metric at the level of point relations
 	
-	Геометрия Пифагора: $\cos^2\theta + \sin^2\theta = 1$ — описывает наблюдаемый мир, детерминированный и измеримый
+	$K \approx 0.250949$ — determines critical transition points between different mathematical regimes
 	
-	Геометрия Утгарда: $(1 - \cos\theta)^{1/w} + (1 - \sin\theta)^{1/w} = 1$ — описывает потенциальный мир, вероятностный и трансцендентный
+	Their joint existence testifies to a deep structural connection between geometry, number theory, and mathematical analysis, similar in significance to Euler's identity $e^{i\pi} + 1 = 0$.
 	
-	\textbf{Квантовая интерпретация:}
-	Эти симметрично-противоположные относительно инварианта (в геометрии это катеты прямоугольного треугольника) тождества математически представляют процесс коллапса волновой функции или её воспроизведения и масштабирования:
+	The Utgard constants form a hierarchy of transcendental invariants that reveal the dual nature of physical reality:
 	
-	До измерения: система  $(1 - \cos\theta)^{1/w}$  описывается тригонометрической функцией ($w=1$), в момент измерения геометрия Утгарда приводит систему к коллапсу при помощи трансцендентного показателя $1/w=0.5644...$
-		
-	Параметр $w$ характеризует степень квантовой когерентности системы
+	\textbf{Two symmetric geometries:}
 	
-	\textbf{Проекция дробной размерности:}
-	Тождество гиперлинейности $c^2/C_h = c^p$ показывает, что:
+	Pythagorean geometry: $\cos^2\theta + \sin^2\theta = 1$ — describes the observable world, deterministic and measurable
 	
-	Целочисленная размерность (левая часть) — проекция на измеримую реальность
+	Utgard geometry: $(1 - \cos\theta)^{1/w} + (1 - \sin\theta)^{1/w} = 1$ — describes the potential world, probabilistic and transcendental
 	
-	Дробная размерность (правая часть) — внутренняя структура квантового потенциала
+	\textbf{Quantum interpretation:}
+	These symmetrically-opposite relative to an invariant (in geometry, these are the legs of a right triangle) identities mathematically represent the process of wave function collapse or its reproduction and scaling:
 	
-	Переход между ними описывается $C_h$ — критической точкой "фазового перехода" между квантовым и классическим описаниями
+	Before measurement: the system $(1 - \cos\theta)^{1/w}$ is described by a trigonometric function ($w=1$), at the moment of measurement Utgard geometry leads the system to collapse via the transcendental constant $1/w=0.5644...$
 	
-	\textbf{Физический смысл:}
-	Геометрия Утгарда обеспечивает естественное математическое описание того, что в квантовой механике постулируется как "коллапс волновой функции" — не мистический процесс, а геометрический переход между различными метрическими режимами пространства-времени.
+	The parameter $w$ characterizes the degree of quantum coherence of the system
 	
-
-	\section{Численные эксперименты и верификация}
+	\textbf{Fractional dimension projection:}
+	The hyperlinearity identity $c^2/C_h = c^p$ shows that:
 	
-	\subsection{Расширенная верификация константы Утгарда}
+	Integer dimension (left side) — projection onto measurable reality
 	
-	\textbf{Статистика:} 
+	Fractional dimension (right side) — internal structure of the quantum potential
+	
+	The transition between them is described by $C_h$ — the critical point of "phase transition" between quantum and classical descriptions
+	
+	\textbf{Physical meaning:}
+	Utgard geometry provides a natural mathematical description of what in quantum mechanics is postulated as "wave function collapse" — not a mystical process, but a geometric transition between different metric regimes of space-time.
+	
+	\section{Numerical Experiments and Verification}
+	
+	\subsection{Extended Verification of the Utgard Constant}
+	
+	\textbf{Statistics:} 
 	\begin{itemize}
-		\item Среднее значение: $p_{\text{mean}} \approx 0.5644394$
-		\item Стандартное отклонение: $\sigma \approx 1.63\times10^{-4}$
-		\item Выигрыш в упаковке: Для $R=7$ традиционный подход даёт 10 шариков против 11 в метрике Утгарда (+10\% эффективности)
+		\item Mean value: $p_{\text{mean}} \approx 0.5644394$
+		\item Standard deviation: $\sigma \approx 1.63\times10^{-4}$
+		\item Packing improvement: For $R=7$ the traditional approach gives 10 spheres versus 11 in the Utgard metric (+10\% efficiency)
 	\end{itemize}
 	
 	\begin{table}[H]
 		\centering
-	\begin{tabular}{|c|c|c|c|c|}
+		\begin{tabular}{|c|c|c|c|c|}
 			\hline
-			$R$ & $k$ & $p_{\text{прямая}}$ & $p_{\text{инверсная}}$ & $\Delta p$ \\
+			$R$ & $k$ & $p_{\text{direct}}$ & $p_{\text{inverse}}$ & $\Delta p$ \\
 			\hline
 			5 & 8 & 0.563891 & 0.563875 & $1.6\times10^{-5}$ \\
 			7 & 11 & 0.564349 & 0.564330 & $1.9\times10^{-5}$ \\
@@ -319,237 +324,246 @@
 			29 & 46 & 0.564473 & 0.564472 & $1\times10^{-6}$ \\
 			\hline
 		\end{tabular}
-		\caption{Верификация константы $p$ для расширенного диапазона радиусов}
+		\caption{Verification of constant $p$ for extended range of radii}
 	\end{table}
 	
-	\subsection{Методология вычислений}
 	
-	Используются две эквивалентные формулы для вычисления метрического показателя $p$:
+	
+	
+	
+	\subsection{Computational Methodology}
+	
+	Two equivalent formulas are used for computing the metric constant $p$:
 	
 	\begin{itemize}
-		\item \textbf{Прямая формула} (через степенные функции):
+		\item \textbf{Direct formula} (via power functions):
 		\begin{equation}
 			(1 - (n/k)^{1/p})^2 + (1 - (1 - n/k)^{1/p})^2 = 1
 		\end{equation}
 		
-		\item \textbf{Инверсная формула} (через тригонометрические функции):
+		\item \textbf{Inverse formula} (via trigonometric functions):
 		\begin{equation}
 			(1 - \cos(\pi n/2k))^p + (1 - \sin(\pi n/2k))^p = 1
 		\end{equation}
 	\end{itemize}
 	
-	где $k = \lfloor \pi R/2 \rfloor + 1$, $n = 1, 2, \ldots, k-1$.
+	where $k = \lfloor \pi R/2 \rfloor + 1$, $n = 1, 2, \ldots, k-1$.
 	
-	\textbf{Ключевое наблюдение:} Радиус $R$ не влияет на значение $p$ при одинаковых углах — все вычисления проецируются на единичную орбиталь.
+	\textbf{Key observation:} The radius $R$ does not affect the value of $p$ for identical angles — all computations are projected onto the unit orbital.
 	
-	\subsection{Интерпретация расхождений}
+	\subsection{Interpretation of Discrepancies}
 	
-	Небольшие расхождения между прямой и инверсной формулами ($\sim 10^{-5}$) объясняются трансцендентной природой приближения — это не погрешность вычислений, а проявление фундаментальных свойств пространства. Монотонное уменьшение отклонения с ростом $R$ свидетельствует о сходимости к истинному значению константы Утгарда.
+	Small discrepancies between the direct and inverse formulas ($\sim 10^{-5}$) are explained by the transcendental nature of the approximation — this is not a computational error, but a manifestation of fundamental properties of space. The monotonic decrease in deviation with increasing $R$ indicates convergence to the true value of the Utgard constant.
 	
-	\section{Преимущества подхода Утгарда}
+	\section{Advantages of the Utgard Approach}
 	
-    \textbf{Восстановление рациональности координат}
+	\textbf{Restoration of Coordinate Rationality}
 	
-	Традиционный подход:  $x^2 + y^2 = R^2$ даёт рациональные координаты в целых числах лишь в точках Пифагора $x$
+	Traditional approach: $x^2 + y^2 = R^2$ yields rational coordinates in integers only at Pythagorean points $x$
 	
-	Подход Утгарда: $(R - x)^p + (R - y)^p = R^p$ даёт координаты в целых числах практически для любой точки окружности Утгарда (большого радиуса)
+	Utgard approach: $(R - x)^p + (R - y)^p = R^p$ yields coordinates in integers for almost any point on the Utgard circle (of large radius)
 	
-	\textbf{Учёт физической дискретности}
+	\textbf{Accounting for Physical Discreteness}
 	
-	Традиционный подход: описывает идеальную непрерывную окружность — физически нереализуемо
+	Traditional approach: describes an ideal continuous circle — physically unrealizable
 	
-	Подход Утгарда: описывает реальные дискретные системы с квантованными положениями как вдоль дуги, так и при радиальном отклонении от неё
+	Utgard approach: describes real discrete systems with quantized positions both along the arc and in radial deviation from it
 	
-	\textbf{Естественное объяснение "пустых орбиталей"}
+	\textbf{Natural Explanation of "Empty Orbitals"}
 	
-	Традиционный подход: "пустые орбитали" (например, при $R = 7, 11, \ldots$) — аномалия, требующая специальных объяснений
+	Traditional approach: "empty orbitals" (e.g., for $R = 7, 11, \ldots$) — an anomaly requiring special explanations
 	
-	Подход Утгарда: "пустоты" — следствие метрического несоответствия, исчезают при переходе к $p$-метрике
+	Utgard approach: "voids" — consequence of metric mismatch, disappear when transitioning to the $p$-metric
 	
-	\textbf{Универсальность и масштабная инвариантность}
+	\textbf{Universality and Scale Invariance}
 	
-	Традиционный подход: для каждого радиуса — своя параметризация
+	Traditional approach: for each radius — its own parametrization
 	
-	Подход Утгарда: единая константа $p \approx 0.564476$ работает для всех масштабов
+	Utgard approach: a single constant $p \approx 0.564476$ works for all scales
 	
-	\textbf{Сохранение метрической структуры при дискретизации}
+	\textbf{Preservation of Metric Structure under Discretization}
 	
-	Пифагорова параметризация:
+	Pythagorean parametrization:
 	%
 	\begin{equation}
-		\Delta s_k \approx \frac{\pi}{2n\sqrt{t_k(1-t_k)}} \quad \text{(неравномерность!)}
+		\Delta s_k \approx \frac{\pi}{2n\sqrt{t_k(1-t_k)}} \quad \text{(non-uniformity!)}
 	\end{equation}
 	
-	Параметризация Утгарда:
+	Utgard parametrization:
 	%
 	\begin{equation}
-		\Delta s_k \approx \frac{\pi}{2n} \quad \text{(равномерность сохраняется!)}
+		\Delta s_k \approx \frac{\pi}{2n} \quad \text{(uniformity preserved!)}
 	\end{equation}
 	
-	\textbf{Связь с фундаментальными законами}
+	\textbf{Connection with Fundamental Laws}
 	
-	Показатель $p \approx 0.564476$ возникает из условия ортогональности обобщённых тригонометрических функций — имеет глубокий физический смысл как параметр кривизны метрического пространства на малых масштабах.
+	The constant $p \approx 0.564476$ arises from the orthogonality condition of generalized trigonometric functions — has deep physical meaning as a parameter of curvature of the metric space at small scales.
 	
-	\textbf{Перспективы практического применения}
+	\textbf{Prospects for Practical Applications}
 	
 	\begin{itemize}
-		\item Квантовая физика: Орбитали атомов, квантовая телепортация через мнимые решения
-		\item Криптография: Ключи на основе $p$ — устойчивость к квантовым атакам
-		\item Теория информации: Сжатие данных в $p$-метрике
-		\item Искусственный интеллект: Нейросети в обобщённой метрике
+		\item Quantum physics: Atomic orbitals, quantum teleportation via imaginary solutions
+		\item Cryptography: Keys based on $p$ — resistance to quantum attacks
+		\item Information theory: Data compression in $p$-metric
+		\item Artificial intelligence: Neural networks in generalized metric
 	\end{itemize}
 	
-	\section{Тождество гиперлинейности Утгарда}
 	
-	\subsection{Происхождение тождества}
 	
-	Из совместного рассмотрения пифагоровых троек и точек Утгарда:
+	
+	
+	\section{Utgard Hyperlinearity Identity}
+	
+	\subsection{Origin of the Identity}
+	
+	From the joint consideration of Pythagorean triples and Utgard points:
 	%
 	\begin{align}
 		a^2 + b^2 &= c^2 \\
 		(c-a)^p + (c-b)^p &= c^p
 	\end{align}
 	
-	следует фундаментальное соотношение:
+	follows the fundamental relation:
 	%
 	\begin{equation}
 		\frac{1}{C_h} \cdot c^2 = c^p
 	\end{equation}
 	
-	где $C_h = c^{2-p}$ — коэффициент гиперлинейности.
+	where $C_h = c^{2-p}$ is the hyperlinearity coefficient.
 	
-	\subsection{Физическая интерпретация}
+	\subsection{Physical Interpretation}
 	
-	Левая часть: $\frac{1}{C_h}c^2$ — проекция на целочисленную размерность
+	Left side: $\frac{1}{C_h}c^2$ — projection onto integer dimension
 	
-	Правая часть: $c^p$ — гиперлинейная мера точки в её собственной дробной размерности
+	Right side: $c^p$ — hyperlinear measure of the point in its own fractional dimension
 	
-	\subsection{Геометрический смысл}
+	\subsection{Geometric Meaning}
 	
-	Точка обладает эффективной дробной размерностью $p \approx 0.564476$, а не нулевой, как в классической геометрии. Это означает, что точка имеет "радиус" $c^p$ в гиперлинейной метрике.
+	A point possesses an effective fractional dimension $p \approx 0.564476$, rather than zero as in classical geometry. This means that the point has a "radius" $c^p$ in the hyperlinear metric.
 	
-	\section*{Заключение}
-	Настоящая работа открывает новую парадигму... 
-	\textbf{Продолжение исследования} представлено во второй части~\cite{utgard2}, 
-	где установлена иерархия многомерных инвариантов.
+	\section*{Conclusion}
+	This work opens a new paradigm... 
+	\textbf{Continuation of the research} is presented in the second part~\cite{utgard2}, 
+	where a hierarchy of multidimensional invariants is established.
 	
-	Геометрия Утгарда представляет собой не просто очередное обобщение евклидовой метрики, а фундаментальную смену парадигмы в описании пространственно-временных отношений. Мы показали, что проблема несоизмеримости, мучившая математиков на протяжении тысячелетий, является следствием неадекватности квадратичной метрики для описания дискретных систем.
+	Utgard geometry represents not merely another generalization of Euclidean metric, but a fundamental paradigm shift in describing spatio-temporal relations. We have shown that the problem of incommensurability, which has troubled mathematicians for millennia, is a consequence of the inadequacy of the quadratic metric for describing discrete systems.
 	
-	Ключевым достижением работы стало открытие универсального метрического показателя $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$, который:
+	The key achievement of this work is the discovery of the universal metric constant $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$, which:
 	
 	\begin{itemize}
-		\item Естественным образом возникает из условия ортогональности обобщённых тригонометрических функций
-		\item Демонстрирует удивительную инвариантность масштабов — от атомных орбиталей до космологических структур
-		\item Обеспечивает взаимно-однозначное соответствие между дискретными координатами физических систем и их непрерывными геометрическими описаниями
+		\item Naturally arises from the orthogonality condition of generalized trigonometric functions
+		\item Demonstrates remarkable scale invariance — from atomic orbitals to cosmological structures
+		\item Provides a one-to-one correspondence between discrete coordinates of physical systems and their continuous geometric descriptions
 	\end{itemize}
 	
-	Установленное тождество гиперлинейности $\frac{1}{C_h}c^2 = c^p$ раскрывает глубокую связь между целочисленной и дробной размерностями, показывая, что геометрические объекты обладают эффективной дробной размерностью, отличной от их топологической размерности.
+	The established hyperlinearity identity $\frac{1}{C_h}c^2 = c^p$ reveals a deep connection between integer and fractional dimensions, showing that geometric objects possess an effective fractional dimension different from their topological dimension.
 	
-	Перспективы практического применения геометрии Утгарда охватывают широкий спектр областей — от квантовых вычислений и криптографии до теории сложных систем и космологии. Особый интерес представляет возможность описания нелокальных квантовых корреляций через мнимые решения уравнений Утгарда.
+	The prospects for practical applications of Utgard geometry cover a wide spectrum of fields — from quantum computing and cryptography to complex systems theory and cosmology. Of particular interest is the possibility of describing non-local quantum correlations through imaginary solutions of Utgard equations.
 	
-	В историческом контексте наша работа завершает масштабный цикл развития геометрии, начатый Пифагором, и открывает путь к созданию Единой теории информационных систем, где физические объекты, информационные потоки и вычислительные процессы описываются единым языком обобщённой геометрии.
+	In a historical context, our work completes a large-scale cycle of geometric development initiated by Pythagoras, and opens the way to creating a Unified Theory of Information Systems, where physical objects, information flows, and computational processes are described by a unified language of generalized geometry.
 	
-	Открытая дуальность пифагоровой и утгардовой геометрий представляет принципиально новый подход к основам квантовой механики. Вместо постулирования коллапса волновой функции как фундаментального процесса, мы можем рассматривать его как геометрический переход между различными метрическими режимами. Это открывает путь к созданию Единой геометрической теории, где классическая и квантовая физика являются различными проекциями единого метрического пространства Утгарда.
+	The discovered duality of Pythagorean and Utgard geometries represents a fundamentally new approach to the foundations of quantum mechanics. Instead of postulating wave function collapse as a fundamental process, we can consider it as a geometric transition between different metric regimes. This opens the path to creating a Unified Geometric Theory, where classical and quantum physics are different projections of a single Utgard metric space.
 	
-	\section{Приложения}
+	\section{Appendices}
 	
-	\subsection{Код Python}
+	\subsection{Python Code}
 	
 	\begin{verbatim}
 		import numpy as np
 		from scipy.optimize import fsolve
 		
 		def utgard_p_direct(n, k):
-		"""Вычисление p по прямой формуле"""
+		"""Calculation of p using direct formula"""
 		def equation(p):
 		t = n/k
 		return (1 - t**(1/p))**2 + (1 - (1-t)**(1/p))**2 - 1
 		return fsolve(equation, 0.5)[0]
 		
 		def utgard_p_inverse(n, k):
-		"""Вычисление p по инверсной формуле"""
+		"""Calculation of p using inverse formula"""
 		def equation(p):
 		theta = np.pi * n / (2*k)
 		return (1 - np.cos(theta))**p + (1 - np.sin(theta))**p - 1
 		return fsolve(equation, 0.5)[0]
 		
-		# Пример использования
+		# Example usage
 		p_direct = utgard_p_direct(5, 11)
 		p_inverse = utgard_p_inverse(5, 11)
 		print(f"p_direct = {p_direct:.6f}, p_inverse = {p_inverse:.6f}")
 	\end{verbatim}
 	
-	\textbf{Полная версия кода} с расширенными вычислениями, анализом пифагоровых троек и статистической обработкой доступна в репозитории проекта: 
+	\textbf{Full code version} with extended computations, analysis of Pythagorean triples, and statistical processing is available in the project repository: 
 	
 	\url{https://github.com/Utgard967/utgard-geometry/blob/main/src/utgard_calculations.py}
 	
-	Код включает:
+	The code includes:
 	\begin{itemize}
-		\item Вычисление константы $p$ для произвольных радиусов
-		\item Анализ пифагоровых троек 
-		\item Статистическую обработку результатов
-		\item Генерацию таблиц и графиков
+		\item Computation of constant $p$ for arbitrary radii
+		\item Analysis of Pythagorean triples 
+		\item Statistical processing of results
+		\item Generation of tables and graphs
 	\end{itemize}
-
-	\subsection{Таблицы $p(n)$}
 	
-	В таблице \ref{tab:p_values_R7} представлены значения метрического показателя $p$, 
-	вычисленные для радиуса $R = 7$ с использованием прямой и инверсной формул. 
-	Симметрия значений относительно $n = k/2$ демонстрирует свойство инвариантности 
-	метрики Утгарда относительно преобразования $t \rightarrow 1-t$.
 	
-    \begin{table}[H]
-	\centering
-	\begin{tabular}{|c|c|c|c|c|c|}
-		\hline
-		R & n & k & $p_{\text{Direct}}$ & $p_{\text{Inverse}}$ & Deviation \\ \hline
-		7 & 1 & 11 & 0.549707 & 0.548513 & 0.001194 \\ \hline
-		7 & 2 & 11 & 0.556986 & 0.556161 & 0.000826 \\ \hline
-		7 & 3 & 11 & 0.561015 & 0.560570 & 0.000445 \\ \hline
-		7 & 4 & 11 & 0.563299 & 0.563134 & 0.000164 \\ \hline
-		7 & 5 & 11 & 0.564349 & 0.564330 & 0.000018 \\ \hline
-		7 & 6 & 11 & 0.564349 & 0.564330 & 0.000018 \\ \hline
-		7 & 7 & 11 & 0.563299 & 0.563134 & 0.000164 \\ \hline
-		7 & 8 & 11 & 0.561015 & 0.560569 & 0.000445 \\ \hline
-		7 & 9 & 11 & 0.556986 & 0.556161 & 0.000826 \\ \hline
-		7 & 10 & 11 & 0.549707 & 0.548513 & 0.001194 \\ \hline
-	\end{tabular}
-	\caption{Значения $p(n)$ для радиуса $R=7$}
-	\label{tab:p_values_R7}
-    \end{table}	
-    
-    \subsection{Графики гофрированной окружности и Информационного конуса и Утгарда сферы}
 	
-	\textit{Графики демонстрируют степенную трансцендентную аппроксимацию в метрике Утгарда традиционной Единичной окружности  }
 	
-    \begin{figure}[H]
-	\centering
-	\includegraphics[width=0.9\textwidth]{img/utgard_vs_euclid}
-	\caption{Традиционная Единичная окружность в метрике: $y = \sqrt{(1-x^2)}$ и Единичная окружность Утгарда:
-    $y = 1 - \left(1 - (1 - x)^p\right)^{1/p}, \quad p \approx 0.564476$
-	с фиксированным трансцендентным показателем, фактически, совпадают. Различие между ними можно увидеть лишь при их разности.}
-    \end{figure}
-    
-    \subsection{График информационного конуса}
-    
-    \textit{График демонстрирует:}
-    \begin{itemize}
-    \item \textbf{Симметрию} между точками Пифагора (синие) и точками Утгарда (красные)
-    \item \textbf{Зеркальность} традиционной и утгардовой окружности
-    \item \textbf{Феномен 7-й орбитали}: чёрные точки с целыми координатами на гофрированной окружности Утгарда: $(7 - a)^p + (7 - b)^p = 7^p$
-    \end{itemize}
-    
-    \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{img/Inf_Cone_discr_orb_quant}
-   	\caption{Информационный конус и орбитальные структуры}
-    \end{figure}
-           
-    \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{img/information_cone}
-    \caption{Визуализация информационного конуса и орбитальных туннелей}
-    \end{figure}
+	
+	\subsection{Tables of $p(n)$ Values}
+	
+	In Table \ref{tab:p_values_R7}, the values of the metric exponent $p$ calculated for radius $R = 7$ using direct and inverse formulas are presented. The symmetry of values relative to $n = k/2$ demonstrates the invariance property of the Utgard metric under the transformation $t \rightarrow 1-t$.
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			R & n & k & $p_{\text{Direct}}$ & $p_{\text{Inverse}}$ & Deviation \\ \hline
+			7 & 1 & 11 & 0.549707 & 0.548513 & 0.001194 \\ \hline
+			7 & 2 & 11 & 0.556986 & 0.556161 & 0.000826 \\ \hline
+			7 & 3 & 11 & 0.561015 & 0.560570 & 0.000445 \\ \hline
+			7 & 4 & 11 & 0.563299 & 0.563134 & 0.000164 \\ \hline
+			7 & 5 & 11 & 0.564349 & 0.564330 & 0.000018 \\ \hline
+			7 & 6 & 11 & 0.564349 & 0.564330 & 0.000018 \\ \hline
+			7 & 7 & 11 & 0.563299 & 0.563134 & 0.000164 \\ \hline
+			7 & 8 & 11 & 0.561015 & 0.560569 & 0.000445 \\ \hline
+			7 & 9 & 11 & 0.556986 & 0.556161 & 0.000826 \\ \hline
+			7 & 10 & 11 & 0.549707 & 0.548513 & 0.001194 \\ \hline
+		\end{tabular}
+		\caption{Values of $p(n)$ for radius $R=7$}
+		\label{tab:p_values_R7}
+	\end{table}
+	
+	\subsection{Graphs of Corrugated Circle and Information Cone and Utgard Spheres}
+	
+	\textit{Graphs demonstrate the power transcendental approximation in Utgard metric of the traditional Unit Circle}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{img/utgard_vs_euclid}
+		\caption{Traditional Unit Circle in metric: $y = \sqrt{(1-x^2)}$ and Utgard Unit Circle:
+			$y = 1 - \left(1 - (1 - x)^p\right)^{1/p}, \quad p \approx 0.564476$
+			with fixed transcendental constant; they essentially coincide. The difference between them can only be seen in their difference.}
+	\end{figure}
+	
+	\subsection{Information Cone Graph}
+	
+	\textit{The graph demonstrates:}
+	\begin{itemize}
+		\item \textbf{Symmetry} between Pythagorean points (red) and Utgard points (blue)
+		\item \textbf{Mirror property} of traditional and Utgard circles
+		\item \textbf{Phenomenon of the 7th orbital}: black points with integer coordinates on the corrugated Utgard circle: $(7 - a)^p + (7 - b)^p = 7^p$
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{img/Inf_Cone_discr_orb_quant}
+		\caption{Information Cone and orbital structures}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{img/information_cone}
+		\caption{Visualization of Information Cone and orbital tunnels}
+	\end{figure}
 	
 	Generating Information Cone visualization... 
 	ORBITAL Tunnel SEQUENCES === 
@@ -564,7 +578,7 @@
 	
 	Tunnel 5: Angle 3/16Pi R=3, position=1 R=8, position=4 R=13, position=7  
 	
-	   ...  
+	...  
 	
 	Tunnel 15: Angle 3/28Pi R=5, position=1 R=14, position=4  
 	
@@ -578,7 +592,9 @@
 	
 	Total Tunnel sequences found: 19 
 	
-	\nocite{*}
-	\printbibliography
-	
-	\end{document}
+    \nocite{*}
+    \bibliographystyle{plain} 
+    \bibliography{references_en}
+
+    \end{document}
+

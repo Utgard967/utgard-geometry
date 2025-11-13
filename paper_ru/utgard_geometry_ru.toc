@@ -1,0 +1,30 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Введение}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Связь с предыдущими работами}{2}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Основные результаты}{2}{section.2}%
+\contentsline {section}{\numberline {3}Математические основы Утгардовой геометрии}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Обобщённая метрика и переход от евклидовой парадигмы}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Точки Утгарда и их связь с пифагоровыми тройками}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Дискретные орбитали и принцип квантования}{3}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Сравнение с классической параметризацией}{3}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Аналитический вывод констант Утгарда}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Первая константа Утгарда: $p \approx 0.564476$}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Вторая константа Утгарда: $K \approx 0.2509488224$}{4}{subsection.4.2}%
+\contentsline {subsubsection}{Происхождение и определение}{4}{subsection.4.2}%
+\contentsline {subsubsection}{Фундаментальные связи}{4}{equation.4.13}%
+\contentsline {subsubsection}{Структурные константы A и B}{5}{equation.4.16}%
+\contentsline {subsection}{\numberline {4.3}Философская интерпретация и связь с квантовой механикой}{5}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Численные эксперименты и верификация}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Расширенная верификация константы Утгарда}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Методология вычислений}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Интерпретация расхождений}{6}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Преимущества подхода Утгарда}{7}{section.6}%
+\contentsline {section}{\numberline {7}Тождество гиперлинейности Утгарда}{7}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Происхождение тождества}{7}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Физическая интерпретация}{8}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Геометрический смысл}{8}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Приложения}{9}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Код Python}{9}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Таблицы $p(n)$}{9}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Графики гофрированной окружности и Информационного конуса и Утгарда сферы}{10}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}График информационного конуса}{10}{subsection.8.4}%

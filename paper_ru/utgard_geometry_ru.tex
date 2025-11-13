@@ -4,8 +4,10 @@
 \usepackage[russian]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
-\usepackage[style=numeric, sorting=none]{biblatex}
-\addbibresource{bib/references.bib}
+
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{graphicx}
@@ -577,8 +579,9 @@
 	Tunnel 19: Angle 13/28Pi R=5, position=6 R=14, position=19  
 	
 	Total Tunnel sequences found: 19 
-	
-	\nocite{*}
-	\printbibliography
-	
-	\end{document}
+	   
+    \nocite{*}
+    \bibliographystyle{plain} 
+    \bibliography{references_ru}
+      
+    \end{document}
