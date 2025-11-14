@@ -1,19 +1,35 @@
-# Утгардова геометрия: открытие универсального метрического показателя
+# Utgard Geometry: Discovery of Universal Metric Constant
 
-Исследование фундаментальной геометрической константы p ≈ 0.564476, определяющей обобщённую метрику L^p в дискретных системах.
+Research on fundamental geometric constant p ≈ 0.564476 defining generalized L^p metric in discrete systems.
 
-## 📁 Структура проекта
-- `paper/utgard_geometry.tex` - исходник статьи LaTeX
-- `paper/utgard_geometry.pdf` - готовая статья PDF
-- `paper/references.bib` - библиография
-- `src/` - код Python для вычислений
-- `data/` - численные результаты
+## 📁 Project Structure
+- `paper_en/` - English version manuscript
+  - `utgard_geometry_en.tex` - LaTeX source
+  - `utgard_geometry_en.pdf` - Compiled PDF
+  - `references_en.bib` - Bibliography
+- `paper_ru/` - Russian version manuscript
+  - `utgard_geometry_ru.tex` - LaTeX source  
+  - `utgard_geometry_ru.pdf` - Compiled PDF
+  - `references_ru.bib` - Bibliography
+- `src/` - Python code for calculations
+- `data/` - Numerical results and tables
 
-## 🚀 Компиляция
+## 🚀 Compilation
 ```bash
-pdflatex paper/utgard_geometry
-biber paper/utgard_geometry  
-pdflatex paper/utgard_geometry
-pdflatex paper/utgard_geometry
+# English version
+pdflatex paper_en/utgard_geometry_en
+bibtex paper_en/utgard_geometry_en
+pdflatex paper_en/utgard_geometry_en
+pdflatex paper_en/utgard_geometry_en
 
-**Part 2:** [utgard_geometry_part2](https://github.com/Utgard967/utgard_part2)
+# Russian version  
+pdflatex paper_ru/utgard_geometry_ru
+bibtex paper_ru/utgard_geometry_ru
+pdflatex paper_ru/utgard_geometry_ru
+pdflatex paper_ru/utgard_geometry_ru
+
+## 🔗 Related Work  
+- [Utgard Geometry - Part 2](https://github.com/Utgard967/utgard_part2)
+
+## 📄 arXiv Publication
+- English version: [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)
