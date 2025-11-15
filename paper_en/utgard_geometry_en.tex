@@ -8,25 +8,19 @@
 \usepackage[english]{babel}
 \usepackage[hidelinks]{hyperref}
 
-% Настройки форматирования
 \frenchspacing
 
-% Точки после номеров разделов
 \renewcommand{\thesection}{\arabic{section}.}
 \renewcommand{\thesubsection}{\thesection\arabic{subsection}.}
 \renewcommand{\thesubsubsection}{\thesubsection\arabic{subsubsection}.}
 
-% Теоремы на английском
 \newtheorem{theorem}{Theorem}
 
-% Глубина нумерации и оглавления
 \setcounter{tocdepth}{2}
 \setcounter{secnumdepth}{2}
 
-
-% Title page
-\title{Utgard Geometry: Discovery of Universal Metric Constant}
-\author{Pleschev A. M.}
+\title{Utgard geometry: Discovery of universal metric constant}
+\author{A. M. Pleschev}
 \date{}
 
 \begin{document}
@@ -37,7 +31,7 @@
 	
 	\section*{Abstract}
 	
-	We present the discovery of a fundamental geometric constant $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$, which defines a generalized $L^p$ metric in discrete systems. It is shown that for circles of radius $R$ containing $N = \lfloor \pi R/2 \rfloor + 1$ unit balls, the coordinates of the centers are optimally described in the Utgard metric. The theory is confirmed by analytical derivation from the orthogonality condition of generalized trigonometric functions and numerically for radii $R = 7, 11, 13, 17, 19$ with accuracy up to $10^{-6}$. A hyperlinearity identity $\frac{1}{C_h}R^2 = R^p$ is introduced, connecting integer and fractional dimensions. The discovery offers a new approach to the problem of incommensurability and establishes the foundation for a new branch of geometry.
+	We present the discovery of a fundamental geometric constant $p = \ln 2 / \ln(2 + \sqrt{2}) \approx 0.564476$, which defines a generalized $L^p$ metric in discrete systems. It is shown that for circles of radius $R$ containing $N = \lfloor \pi R/2 \rfloor + 1$ unit spheres, the coordinates of the centers are optimally described in the Utgard metric. The theory is confirmed by analytical derivation from the orthogonality condition of generalized trigonometric functions and numerically for radii $R = 7, 11, 13, 17, 19$ with accuracy up to $10^{-6}$. A hyperlinearity identity $\frac{1}{C_h}R^2 = R^p$ is introduced, connecting integer and fractional dimensions. The discovery offers a new approach to the problem of incommensurability and establishes the foundation for a new branch of geometry.
 	
 	\textbf{Keywords:} Utgard geometry, $L^p$ metric, Utgard constants, discrete orbitals, hyperlinearity, Pythagorean theorem, incommensurability.
 	
@@ -92,10 +86,7 @@
 	\end{theorem}
 	
 	\section{Mathematical Foundations of Utgard Geometry}
-	
-	
-	
-	
+			
 	\subsection{Generalized Metric and Transition from the Euclidean Paradigm}
 	
 	The classical Euclidean metric $ds^2 = dx^2 + dy^2 + dz^2$ is replaced by the generalized Utgard metric:
@@ -159,10 +150,7 @@
 	\end{equation}
 	
 	\textbf{Key difference:} For $p \approx 0.564476$, the Utgard parametrization ensures uniform distribution of points on the circle when discretized over a uniform grid $t_k$, whereas the classical parametrization $\{t^{1/2}, (1-t)^{1/2}\}$ produces rarefaction near the axes.
-	
-	
-	
-	
+
 	\section{Analytical Derivation of Utgard Constants}
 	
 	\subsection{First Utgard Constant: $p \approx 0.564476$}
@@ -256,10 +244,6 @@
 	
 	This allows us to consider K as a real analog of the imaginary unit $i$, defining the scale of transition between fundamentally different mathematical regimes in real analysis.
 	
-	
-	
-	
-	
 	\subsection{Philosophical Interpretation and Connection with Quantum Mechanics}
 	
 	The Utgard constants form a hierarchy of transcendental invariants:
@@ -326,10 +310,6 @@
 		\end{tabular}
 		\caption{Verification of constant $p$ for extended range of radii}
 	\end{table}
-	
-	
-	
-	
 	
 	\subsection{Computational Methodology}
 	
@@ -407,10 +387,6 @@
 		\item Information theory: Data compression in $p$-metric
 		\item Artificial intelligence: Neural networks in generalized metric
 	\end{itemize}
-	
-	
-	
-	
 	
 	\section{Utgard Hyperlinearity Identity}
 	
@@ -503,11 +479,7 @@
 		\item Statistical processing of results
 		\item Generation of tables and graphs
 	\end{itemize}
-	
-	
-	
-	
-	
+
 	\subsection{Tables of $p(n)$ Values}
 	
 	In Table \ref{tab:p_values_R7}, the values of the metric exponent $p$ calculated for radius $R = 7$ using direct and inverse formulas are presented. The symmetry of values relative to $n = k/2$ demonstrates the invariance property of the Utgard metric under the transformation $t \rightarrow 1-t$.
@@ -597,4 +569,3 @@
     \bibliography{references_en}
 
     \end{document}
-
